@@ -1,0 +1,19 @@
+{
+  "mode": "advisory",
+  "skills": [
+    "codexify-pro-router",
+    "project-foundation",
+    "codexify-pro-ui",
+    "codexify-pro-game",
+    "codexify-pro-engineering",
+    "codexify-pro-quality"
+  ],
+  "domains": [
+    "game",
+    "ui",
+    "engineering",
+    "quality"
+  ],
+  "explicit": [],
+  "note": "Model must check actual task, available skills and project instructions; no automatic activation or permission grant."
+}

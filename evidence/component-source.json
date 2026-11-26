@@ -1,0 +1,29 @@
+[
+  {
+    "name": "alert-dialog-demo",
+    "category": "examples",
+    "path": "apps/v4/registry/new-york-v4/examples/alert-dialog-demo",
+    "score": 8,
+    "source_files": [
+      "apps/v4/registry/new-york-v4/examples/alert-dialog-demo.tsx"
+    ]
+  },
+  {
+    "name": "command-dialog",
+    "category": "examples",
+    "path": "apps/v4/registry/new-york-v4/examples/command-dialog",
+    "score": 8,
+    "source_files": [
+      "apps/v4/registry/new-york-v4/examples/command-dialog.tsx"
+    ]
+  },
+  {
+    "name": "dialog-close-button",
+    "category": "examples",
+    "path": "apps/v4/registry/new-york-v4/examples/dialog-close-button",
+    "score": 8,
+    "source_files": [
+      "apps/v4/registry/new-york-v4/examples/dialog-close-button.tsx"
+    ]
+  }
+]

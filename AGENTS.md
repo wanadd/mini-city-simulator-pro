@@ -1,0 +1,2 @@
+# Mini City Simulator Pro
+Independent fresh benchmark. Do not reuse old game code or change existing repositories. Requirements: 20x20 grid, deterministic city economy and infrastructure, accessible Russian UI, procedural Three.js, local saves/URL copy, tests, responsive and public HTTPS. Read DESIGN.md. Use only own code and reviewed dependencies. Run npm test, npm run build and npm run test:e2e. No secret data. Record actual evidence.
