@@ -33,3 +33,12 @@ describe('persistence',()=>{
  it('URL independent copy',()=>{const c=demoCity(),d=decode(new URL(cityLink(c,'https://example.test/game/')).hash.slice(6));d.tiles[0]=2;expect(c.tiles[0]).toBe(0)});
  it('reject invalid payloads',()=>{const p=JSON.parse(atob(encode(emptyCity()).replace(/-/g,'+').replace(/_/g,'/')));for(const bad of [{...p,v:2},{...p,t:'7'.repeat(400)},{...p,t:'0'},{...p,b:1e12},{...p,p:-1},{...p,r:21},{...p,s:[[9,1,1,1]]},{...p,s:[[1,0,0,101]]}])expect(()=>decode(btoa(JSON.stringify(bad)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''))).toThrow();expect(()=>decode('%%%')).toThrow();expect(()=>decode('x'.repeat(16001))).toThrow()});
 });
+describe('review regression cases',()=>{
+ it('consumer draws from any adjacent powered road without merging networks',()=>{
+  let c=emptyCity();c=place(c,1,0,1);c=place(c,0,1,1);c=place(c,0,2,6);c=place(c,1,1,2);
+  const m=analyze(c);expect(m.components).toBe(2);expect(m.powered[at(1,1)]).toBe(true);expect(m.capacity).toBe(36);expect(m.served).toBe(4);
+ });
+ it('maximum imported hour stops the entire simulation consistently',()=>{
+  const c=decode(encode({...emptyCity(),hour:1e9}));const n=tick(c);expect(n).toBe(c);expect(decode(encode(n))).toEqual(n);
+ });
+});

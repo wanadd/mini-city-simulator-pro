@@ -4,3 +4,7 @@
 @media(max-width:370px){.brand small{display:none}.brand b{font-size:16px}.header-center{font-size:9px}.header-actions .icon-button,.share-button{width:28px;height:28px}.mobile-button{font-size:10px;padding:8px 4px}.time-controls button{min-width:25px}.mobile-help{padding:3px}.coordinates{font-size:8px}}
 @media(max-height:720px) and (min-width:851px){.app{grid-template-rows:56px 73px minmax(0,1fr) 50px}.panel{padding:10px;gap:9px;top:10px;max-height:calc(100% - 60px)}.tool{min-height:42px;padding:4px 6px}.tool-icon{width:30px;height:30px}.build-hint{display:none}.stat-chart,.tax,.notifications{gap:6px;padding-top:7px}.chart{height:45px}.stat-bars{gap:6px}.map-title{top:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.native-dialog{position:fixed;inset:0;margin:auto;border:0;max-width:min(460px,calc(100vw - 30px));color:inherit}.native-dialog::backdrop{background:#173c36a6;backdrop-filter:blur(5px)}
+
+.modal .dialog-status{margin:12px 0 0;padding:8px 10px;border-radius:7px;background:#e3ebe0;color:#285b48;font-weight:650}.modal .dialog-status.error{background:#f3e2d9;color:#9b4932}

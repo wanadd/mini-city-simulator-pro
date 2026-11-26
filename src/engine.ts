@@ -42,22 +42,23 @@ export function analyze(c:City):Metrics{
   grid.push(q);
  }
  const road=Array(COUNT).fill(false) as boolean[],powered=Array(COUNT).fill(false) as boolean[];
- const comps=Array(COUNT).fill(-1) as number[],supply=grid.map(()=>0), counts=Array(7).fill(0) as number[];
+ const comps=Array.from({length:COUNT},()=>[] as number[]),supply=grid.map(()=>0), counts=Array(7).fill(0) as number[];
  let capacity=0,jobs=0,energy=0,demand=0,served=0,unroad=0,unpower=0,parks=0,factories=0,expense=0;
  t.forEach((v,i)=>{
   counts[v]++;if(v===0)return;
   if(v===1){road[i]=true;expense+=1;return;}
-  const r=neighbors(i).filter(n=>t[n]===1).map(n=>labels[n]).sort((a,b)=>a-b)[0];
-  if(r!==undefined){road[i]=true;comps[i]=r;}else unroad++;
-  if(v===6&&r!==undefined){supply[r]+=260;energy+=260;powered[i]=true;}
+  const adjacent=[...new Set(neighbors(i).filter(n=>t[n]===1).map(n=>labels[n]))].sort((a,b)=>a-b);
+  if(adjacent.length){road[i]=true;comps[i]=adjacent;}else unroad++;
+  // A plant feeds one component; consumers may draw from any adjacent component with capacity.
+  if(v===6&&adjacent.length){supply[adjacent[0]]+=260;energy+=260;powered[i]=true;}
   if(v===5&&road[i])parks++;
   demand+=need[v];expense+=[0,0,3,5,8,2,20][v];
  });
  // Fixed index order gives deterministic allocation; homes have priority, then commerce and factories.
  for(const v of [2,3,4] as const) for(let i=0;i<COUNT;i++)if(t[i]===v){
-  const r=comps[i];if(r>=0&&supply[r]>=need[v]){supply[r]-=need[v];served+=need[v];powered[i]=true;
+  const r=comps[i].find(id=>supply[id]>=need[v]);if(r!==undefined){supply[r]-=need[v];served+=need[v];powered[i]=true;
    if(v===2)capacity+=36;if(v===3)jobs+=34;if(v===4){jobs+=58;factories++;}
-  }else if(r>=0)unpower++;
+  }else if(comps[i].length)unpower++;
  }
  const ecology=clamp(Math.round(86+parks*1.8-factories*2.9-counts[6]*2),15,100);
  const jobScore=c.pop===0?1:clamp(jobs/(c.pop*.52),0,1);
@@ -83,12 +84,13 @@ export function undo(c:City,u:Undo):City{
  return {...c,tiles,budget:clamp(c.budget+u.delta,-1e9,1e9)};
 }
 export function tick(c:City):City{
+ if(c.hour>=1e9)return c;
  const m=analyze(c);
  const target=Math.floor(m.capacity*(.25+.75*m.happiness/100));
  let pop=Math.min(c.pop,m.capacity);
  if(pop<target)pop=Math.min(target,pop+Math.max(1,Math.ceil((target-pop)*.05)));
  else if(pop>target)pop=Math.max(target,pop-Math.max(1,Math.ceil((pop-target)*.06)));
- const budget=clamp(c.budget+m.income-m.expense,-1e9,1e9),hour=c.hour+1;
+ const budget=clamp(c.budget+m.income-m.expense,-1e9,1e9),hour=Math.min(1e9,c.hour+1);
  return {...c,pop,budget,hour,history:[...c.history,{hour,budget,pop,happy:m.happiness}].slice(-48)};
 }
 export function encode(c:City):string{return btoa(JSON.stringify({v:1,t:c.tiles.join(''),b:c.budget,p:c.pop,r:c.tax,h:c.hour,s:c.history.map(r=>[r.hour,r.budget,r.pop,r.happy])})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
